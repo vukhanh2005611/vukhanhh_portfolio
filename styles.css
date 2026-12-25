@@ -573,6 +573,8 @@ main {
 
 .marker-num {
   font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
   font-size: 2.2rem;
   font-weight: 300;
   line-height: 1;
@@ -906,11 +908,15 @@ main {
 }
 
 .year-text {
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 2.5vw, 2.2rem);
+  font-family: "Times New Roman", "Cormorant Garamond", Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  font-size: clamp(1.35rem, 2.5vw, 2.15rem);
   font-weight: 400;
-  letter-spacing: 0.08em;
+  line-height: 1;
+  letter-spacing: 0.1em;
   color: #fff;
+  display: inline-block;
 }
 
 .year-selection-box .node {
@@ -1182,8 +1188,12 @@ main {
   gap: 8px;
   background: none;
   border: none;
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-family: var(--font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  font-size: 0.96rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--ink-cream);
   cursor: pointer;
   padding: 2px 0;
@@ -1233,34 +1243,28 @@ main {
 }
 
 .portrait-back {
-  transform: translate(-24%, -12%) rotate(4.5deg) scale(0.86);
-  z-index: 1;
+  transform: translate(-38%, -12%) rotate(4.5deg) scale(0.86);
+  z-index: 3;
 }
 .portrait-back img.mirrored {
   transform: scaleX(-1);
   filter: blur(2.6px) saturate(1.1);
 }
-.motion-shutter-overlay {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 3px, transparent 3px 9px);
-  pointer-events: none;
-}
 
 .portrait-front {
-  transform: translate(14%, 10%) rotate(-3deg);
-  z-index: 2;
+  transform: translate(26%, 10%) rotate(-3deg);
+  z-index: 1;
   cursor: pointer;
 }
 .portrait-front:hover {
-  transform: translate(12%, 7%) rotate(-1deg) scale(1.03);
+  transform: translate(24%, 7%) rotate(-1deg) scale(1.03);
 }
 .portrait-front:hover img {
   transform: scale(1.05);
 }
 
 .about-portraits:hover .portrait-back {
-  transform: translate(-30%, -15%) rotate(7deg) scale(0.88);
+  transform: translate(-42%, -15%) rotate(7deg) scale(0.88);
 }
 
 .portrait-shine {
@@ -1336,6 +1340,8 @@ main {
 
 .index-num {
   font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
   font-size: clamp(3.8rem, 6vw, 5.2rem);
   font-weight: 300;
   line-height: 0.85;
@@ -1513,7 +1519,7 @@ main {
   margin-top: 6px;
 }
 
-/* Sunburst Logo SVG (PDF Page 5) */
+/* Exact Dana Elite Square 36-Ray Sunburst & Wordmark (PDF Page 5) */
 .brand-logo-stage {
   display: grid;
   place-items: center;
@@ -1523,48 +1529,50 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 24px;
   padding: 24px;
 }
 
 .dana-sunburst {
-  width: min(290px, 68vw);
+  width: min(232px, 54vw);
   height: auto;
-  filter: drop-shadow(0 0 26px rgba(255, 224, 195, 0.32));
-  animation: sunburstRotate 48s linear infinite;
+  filter: drop-shadow(0 0 24px rgba(255, 224, 195, 0.3));
+  transition: transform 0.6s var(--ease-out-expo), filter 0.5s ease;
 }
 
 .sunburst-wrap:hover .dana-sunburst {
-  animation-duration: 14s;
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 34px rgba(255, 234, 212, 0.55));
 }
 
-#sunburst-rays line {
-  stroke-dasharray: 120;
-  stroke-dashoffset: 120;
-  transition: stroke-dashoffset 1.2s var(--ease-out-expo);
+#sunburst-rays .sunburst-ray {
+  transform-origin: 160px 160px;
+  transform: scale(0.2);
+  opacity: 0;
+  transition: transform 0.9s var(--ease-out-expo), opacity 0.6s ease;
 }
 
-.dana-sunburst.bloom #sunburst-rays line {
-  stroke-dashoffset: 0;
+.dana-sunburst.bloom #sunburst-rays .sunburst-ray {
+  transform: scale(1);
+  opacity: 1;
 }
 
 .sunburst-core {
-  animation: twinklePulse 4s ease-in-out infinite;
-  transform-origin: center;
+  animation: coreGlow 3.6s ease-in-out infinite;
+  transform-origin: 160px 160px;
 }
 
-@keyframes sunburstRotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+@keyframes coreGlow {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7)); }
+  50% { transform: scale(1.06); filter: drop-shadow(0 0 14px rgba(255, 245, 232, 0.95)); }
 }
 
-.dana-wordmark {
-  font-family: var(--font-sans);
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  color: #fff;
-  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+.dana-wordmark-img {
+  width: min(410px, 84vw);
+  height: auto;
+  filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.38));
+  pointer-events: none;
+  user-select: none;
 }
 
 .logo-caption-mono {
@@ -1646,6 +1654,11 @@ main {
   color: var(--ink-sand);
 }
 
+.subheading-spacer {
+  width: 68px;
+  flex-shrink: 0;
+}
+
 /* Dana Elite Packaging Gallery (PDF Page 6) */
 .packaging-gallery {
   display: grid;
@@ -1722,26 +1735,36 @@ main {
   color: #fff;
 }
 
-/* KA Camera Store Logo SVG + Shutter Animation (Pages 7–8) */
+/* KA Camera Store Exact Layered Logo + Shutter Animation (Pages 7–8) */
 .ka-logo-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   padding: 28px;
 }
 
 .ka-logo-svg {
-  width: min(295px, 68vw);
-  height: auto;
+  position: relative;
+  width: min(305px, 70vw);
+  aspect-ratio: 923 / 939;
   filter: drop-shadow(0 18px 40px rgba(238, 101, 24, 0.28));
-  overflow: visible;
+  user-select: none;
+}
+
+.ka-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
 }
 
 .ka-blade {
-  transform-origin: 76px 150px;
+  transform-origin: 20% 35%;
   opacity: 0;
-  transform: rotate(-16deg) scale(0.88);
+  transform: rotate(-14deg) scale(0.9);
   transition: transform 0.65s var(--ease-out-expo), opacity 0.45s ease;
   transition-delay: calc(var(--bi) * 90ms);
 }
@@ -1752,7 +1775,7 @@ main {
 }
 
 .ka-ring {
-  transform-origin: 386px 28px;
+  transform-origin: 92.7% 7.1%;
   transform: scale(0.4);
   opacity: 0;
   transition: transform 0.65s var(--ease-out-expo) 0.42s, opacity 0.45s ease 0.42s;
@@ -1762,13 +1785,12 @@ main {
   transform: scale(1);
 }
 
-.ka-wordmark {
-  font-family: var(--font-condensed);
-  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--accent-ka);
-  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+.ka-wordmark-img {
+  width: min(305px, 70vw);
+  height: auto;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+  user-select: none;
 }
 
 .brand-meta-chips {
@@ -2339,8 +2361,12 @@ main {
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  font-family: var(--font-serif);
-  font-size: 1.32rem;
+  font-family: var(--font-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   color: #fff;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
@@ -2735,8 +2761,8 @@ main {
   .orb-left { width: 220px; height: 220px; left: -120px; }
   .hero-pills { gap: 12px; }
   .glass-pill { padding: 10px 20px; font-size: 0.72rem; }
-  .portrait-back { transform: translate(-18%, -10%) rotate(4deg) scale(0.84); }
-  .portrait-front { transform: translate(10%, 8%) rotate(-2.5deg); }
+  .portrait-back { transform: translate(-26%, -10%) rotate(4deg) scale(0.82); }
+  .portrait-front { transform: translate(20%, 8%) rotate(-2.5deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

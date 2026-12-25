@@ -263,7 +263,7 @@
       about_bio:
         "Một nhiếp ảnh gia & nhà thiết kế đam mê lưu giữ những khoảnh khắc chân thật nhất của cuộc sống. Tôi chuyên về nhiếp ảnh lifestyle & sản phẩm, kết hợp tư duy sáng tạo và nghệ thuật kể chuyện bằng hình ảnh. Mỗi khung hình đều là sự giao thoa giữa tính chân thực, thẩm mỹ và cảm xúc.",
       edu_school: "VietNam–Korea University of Information and Communication Technology",
-      edu_major: "Chuyên ngành Nghệ thuật Số (Digital Art)",
+      edu_major: "Chuyên ngành Thiết kế Mỹ thuật số (Digital Art)",
       idx_dana_sub: "Packaging • Bao bì Trầm Hương",
       idx_ka_sub: "Logo & Brand Identity",
       idx_dana_photo_sub: "Agarwood • Jewelry • Workshop",
@@ -369,27 +369,41 @@
     }, prefersReducedMotion ? 100 : 520);
   });
 
-  /* ---------- GENERATE DANA ELITE 32-RAY SUNBURST SVG ---------- */
+  /* ---------- GENERATE EXACT DANA ELITE 36-RAY SQUARE SUNBURST SVG ---------- */
   function buildSunburst() {
     const group = document.getElementById("sunburst-rays");
     if (!group) return;
     const ns = "http://www.w3.org/2000/svg";
-    const total = 32;
-    const cx = 160, cy = 160, rIn = 22, rOutMax = 148;
+    const total = 36;
+    const cx = 160, cy = 160, halfBox = 148, rIn = 18;
+    const hwIn = 3.1, hwOut = 1.25; // Tapered rays matching PDF Page 5
     for (let i = 0; i < total; i++) {
-      const angle = (i / total) * Math.PI * 2;
-      // Square crop envelope (mimicking PDF Page 5 exact square silhouette)
+      const deg = 2.6 + i * (360 / total);
+      const angle = (deg * Math.PI) / 180;
       const dx = Math.cos(angle);
       const dy = Math.sin(angle);
+      const px = -dy;
+      const py = dx;
       const maxDim = Math.max(Math.abs(dx), Math.abs(dy));
-      const rOut = Math.min(rOutMax, 134 / maxDim);
-      const line = document.createElementNS(ns, "line");
-      line.setAttribute("x1", (cx + dx * rIn).toFixed(1));
-      line.setAttribute("y1", (cy + dy * rIn).toFixed(1));
-      line.setAttribute("x2", (cx + dx * rOut).toFixed(1));
-      line.setAttribute("y2", (cy + dy * rOut).toFixed(1));
-      line.style.transitionDelay = `${(i % 8) * 45}ms`;
-      group.appendChild(line);
+      const rOut = halfBox / maxDim;
+
+      const x1a = cx + dx * rIn + px * hwIn;
+      const y1a = cy + dy * rIn + py * hwIn;
+      const x1b = cx + dx * rIn - px * hwIn;
+      const y1b = cy + dy * rIn - py * hwIn;
+      const x2b = cx + dx * rOut - px * hwOut;
+      const y2b = cy + dy * rOut - py * hwOut;
+      const x2a = cx + dx * rOut + px * hwOut;
+      const y2a = cy + dy * rOut + py * hwOut;
+
+      const poly = document.createElementNS(ns, "polygon");
+      poly.setAttribute(
+        "points",
+        `${x1a.toFixed(1)},${y1a.toFixed(1)} ${x1b.toFixed(1)},${y1b.toFixed(1)} ${x2b.toFixed(1)},${y2b.toFixed(1)} ${x2a.toFixed(1)},${y2a.toFixed(1)}`
+      );
+      poly.classList.add("sunburst-ray");
+      poly.style.transitionDelay = `${(i % 9) * 35}ms`;
+      group.appendChild(poly);
     }
   }
   buildSunburst();
@@ -623,9 +637,9 @@
           // Preserve tilt offset via CSS variable
           node.style.setProperty("--py", `${y.toFixed(1)}px`);
           if (node.classList.contains("portrait-back")) {
-            node.style.transform = `translate(-24%, calc(-12% + ${y.toFixed(1)}px)) rotate(4.5deg) scale(0.86)`;
+            node.style.transform = `translate(-38%, calc(-12% + ${y.toFixed(1)}px)) rotate(4.5deg) scale(0.86)`;
           } else {
-            node.style.transform = `translate(14%, calc(10% + ${y.toFixed(1)}px)) rotate(-3deg)`;
+            node.style.transform = `translate(26%, calc(10% + ${y.toFixed(1)}px)) rotate(-3deg)`;
           }
         } else {
           node.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
@@ -646,10 +660,10 @@
       const front = portraitStage.querySelector(".portrait-front");
       const back = portraitStage.querySelector(".portrait-back");
       if (front) {
-        front.style.transform = `translate(calc(14% + ${nx * 14}px), calc(10% + ${ny * 12}px)) rotate(${(-3 + nx * 5).toFixed(2)}deg) rotateY(${(nx * 10).toFixed(2)}deg)`;
+        front.style.transform = `translate(calc(26% + ${nx * 14}px), calc(10% + ${ny * 12}px)) rotate(${(-3 + nx * 5).toFixed(2)}deg) rotateY(${(nx * 10).toFixed(2)}deg)`;
       }
       if (back) {
-        back.style.transform = `translate(calc(-24% - ${nx * 12}px), calc(-12% - ${ny * 10}px)) rotate(${(4.5 - nx * 4).toFixed(2)}deg) scale(0.86)`;
+        back.style.transform = `translate(calc(-38% - ${nx * 12}px), calc(-12% - ${ny * 10}px)) rotate(${(4.5 - nx * 4).toFixed(2)}deg) scale(0.86)`;
       }
     });
     portraitStage.addEventListener("mouseleave", onScroll);

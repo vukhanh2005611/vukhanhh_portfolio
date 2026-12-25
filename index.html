@@ -6,7 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vũ Khánh — Portfolio 2026 | Branding · Photography · Visual Art</title>
   <meta name="description"
-    content="Animated Portfolio 2026 of Vũ Khánh (Phan Vũ Khánh) — Branding Design, Packaging, Product Photography, Illustration & Visual Storytelling." />
+    content="Animated Portfolio 2026 of Vũ Khánh (Phan Vũ Khánh) — Branding Design, Packaging, Product Photography & Visual Storytelling." />
+  <meta name="theme-color" content="#110804" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -246,8 +253,7 @@
         <!-- Signature Frosted Glass Pills (Page 1) -->
         <div class="hero-pills">
           <a href="#ka-store" class="glass-pill hero-pill">BRANDING DESIGN</a>
-          <a href="#photography" class="glass-pill hero-pill pill-center">PHOTOGRAPHY</a>
-          <a href="#dana-elite" class="glass-pill hero-pill">ILLUSTRATION</a>
+          <a href="#photography" class="glass-pill hero-pill">PHOTOGRAPHY</a>
         </div>
 
         <a href="#about" class="scroll-cue" aria-label="Scroll down">
@@ -286,7 +292,7 @@
                 <div class="resume-detail">
                   <strong data-i18n="edu_school">VietNam–Korea University of Information and Communication
                     Technology</strong>
-                  <span data-i18n="edu_major">Chuyên ngành Nghệ thuật Số (Digital Art)</span>
+                  <span data-i18n="edu_major">Chuyên ngành Thiết kế Mỹ thuật số (Digital Art)</span>
                 </div>
               </div>
             </div>
@@ -367,9 +373,8 @@
               <div class="portrait-inner">
                 <img src="assets/images/portrait-vk.jpg" alt="Vũ Khánh — lifestyle street photography portrait"
                   class="mirrored" />
-                <div class="motion-shutter-overlay"></div>
               </div>
-              <span class="frame-tag">EXPOSURE · 1/15s</span>
+              <span class="frame-tag">PHOTOGRAPHER · 1/15s</span>
             </div>
 
             <div class="portrait-card portrait-front lightbox-trigger" data-parallax="20"
@@ -379,7 +384,7 @@
                   alt="Vũ Khánh — digital artist and photographer holding camera" />
                 <div class="portrait-shine"></div>
               </div>
-              <span class="frame-tag">VK · DA NANG, VN</span>
+              <span class="frame-tag">VuKhanhh · DA NANG, VN</span>
             </div>
           </div>
         </div>
@@ -472,15 +477,16 @@
             </div>
           </div>
 
-          <!-- Animated Radial Sunburst Logo SVG (PDF Page 5 Exact Motif) -->
+          <!-- Exact Dana Elite Sunburst & Wordmark (PDF Page 5) -->
           <div class="brand-logo-stage reveal-right">
             <div class="sunburst-wrap" id="dana-sunburst-wrap">
               <svg class="dana-sunburst" id="dana-sunburst" viewBox="0 0 320 320" fill="none"
                 aria-label="Dana Elite Sunburst Logo">
-                <g id="sunburst-rays" stroke="#ffffff" stroke-linecap="round" stroke-width="2.6"></g>
-                <circle cx="160" cy="160" r="24" fill="#ffffff" class="sunburst-core" />
+                <g id="sunburst-rays" fill="#ffffff"></g>
+                <circle cx="160" cy="160" r="25.5" fill="#ffffff" class="sunburst-core" />
               </svg>
-              <div class="dana-wordmark">DANA ELITE</div>
+              <img src="assets/images/dana-wordmark-exact.png" alt="DANA ELITE" class="dana-wordmark-img"
+                draggable="false" />
               <span class="logo-caption-mono">DANA TRẦM HƯƠNG · DA NANG</span>
             </div>
           </div>
@@ -493,8 +499,7 @@
             <h3>PACKAGING</h3>
             <p>♦ &nbsp;Dana Elite&nbsp; ♦</p>
           </div>
-          <button type="button" class="circle-next-btn" id="dana-next-btn"
-            aria-label="Highlight next packaging edition">→</button>
+          <span class="subheading-spacer" aria-hidden="true"></span>
         </div>
 
         <div class="packaging-gallery" id="packaging-gallery">
@@ -574,32 +579,25 @@
             </button>
           </div>
 
-          <!-- Animated Pixel-Faithful KA Camera Store K° Vector Logo (Pages 7–8) -->
+          <!-- Exact KA Camera Store Logo Layers Extracted from PDF Page 7 -->
           <div class="brand-logo-stage reveal-right">
             <div class="ka-logo-wrap" id="ka-logo-wrap">
-              <svg class="ka-logo-svg" id="ka-logo-svg" viewBox="0 0 420 392" fill="none"
-                aria-label="KA Camera Store Logo">
-                <defs>
-                  <clipPath id="ka-arc-clip">
-                    <path d="M 134 150 Q 178 308 346 332 L 402 387 L 310 387 C 188 387 104 316 82 198 Z" />
-                  </clipPath>
-                </defs>
-                <!-- Stem & Upper Arm (Exact Grid Ratio: 5X x 24.5X) -->
-                <path class="ka-stem" d="M 0 0 H 76 V 114 L 185 0 H 268 L 76 196 V 387 H 0 Z" fill="#ee6518" />
-                <!-- Lens / Viewfinder Ring (°) -->
-                <circle class="ka-ring" cx="386" cy="28" r="19" stroke="#ee6518" stroke-width="7.5" />
-                <!-- 5 Shutter-Aperture Blades Clipped to Smooth Crescent Arc -->
-                <g clip-path="url(#ka-arc-clip)">
-                  <path class="ka-blade" style="--bi:0" d="M 60 130 L 165 130 L 136 206 L 60 250 Z" fill="#ee6518" />
-                  <path class="ka-blade" style="--bi:1" d="M 60 264 L 144 216 L 168 216 L 149 332 L 60 332 Z"
-                    fill="#ee6518" />
-                  <path class="ka-blade" style="--bi:2" d="M 160 340 L 179 216 L 204 216 L 228 388 L 154 388 Z"
-                    fill="#ee6518" />
-                  <path class="ka-blade" style="--bi:3" d="M 240 388 L 214 260 L 245 260 L 320 388 Z" fill="#ee6518" />
-                  <path class="ka-blade" style="--bi:4" d="M 332 388 L 266 286 L 420 286 L 420 388 Z" fill="#ee6518" />
-                </g>
-              </svg>
-              <div class="ka-wordmark">KA CAMERA STORE</div>
+              <div class="ka-logo-svg" id="ka-logo-svg" role="img" aria-label="KA Camera Store Logo">
+                <img src="assets/images/ka-logo-stem.png" alt="" class="ka-layer ka-stem" draggable="false" />
+                <img src="assets/images/ka-logo-ring.png" alt="" class="ka-layer ka-ring" draggable="false" />
+                <img src="assets/images/ka-logo-blade-1.png" alt="" class="ka-layer ka-blade" style="--bi:0"
+                  draggable="false" />
+                <img src="assets/images/ka-logo-blade-2.png" alt="" class="ka-layer ka-blade" style="--bi:1"
+                  draggable="false" />
+                <img src="assets/images/ka-logo-blade-3.png" alt="" class="ka-layer ka-blade" style="--bi:2"
+                  draggable="false" />
+                <img src="assets/images/ka-logo-blade-4.png" alt="" class="ka-layer ka-blade" style="--bi:3"
+                  draggable="false" />
+                <img src="assets/images/ka-logo-blade-5.png" alt="" class="ka-layer ka-blade" style="--bi:4"
+                  draggable="false" />
+              </div>
+              <img src="assets/images/ka-logo-wordmark.png" alt="KA CAMERA STORE" class="ka-wordmark-img"
+                draggable="false" />
             </div>
           </div>
         </div>
@@ -960,7 +958,7 @@
 
         <footer class="site-footer">
           <span>© 2026 Phan Vũ Khánh · Portfolio</span>
-          <span>Branding Design · Photography · Illustration</span>
+          <span>Branding Design · Photography</span>
         </footer>
       </div>
     </section>
